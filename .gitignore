@@ -1,0 +1,8 @@
+# made by node build.js
+/site/
+/test/
+/artifact.html
+
+.vercel
+.env*
+node_modules/

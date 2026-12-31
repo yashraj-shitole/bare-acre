@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bare Acre</title>
+<meta name="claude:search" content="Bare Acre is a realistic 3D building game about growing an AI company from open land to a campus. Raise buildings of up to five storeys with stairs and lifts, assemble computers by hand on a workbench where parts have weight and cables hang and drape, lay cable trays and water pipes, hire people, sign customers, outrun rivals and ride out the weather in a meadow, a frozen shore, a desert and a coast. Has a cheat mode. Also: AI tycoon, data centre builder, PC building simulator, physics sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="FONT">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" tabindex="0" aria-label="Your land in 3D"></canvas>
+<div id="hud" hidden><svg id="brk" aria-hidden="true"><path d="M0 0"/></svg><div id="pins" aria-hidden="true" hidden></div><div id="fitl" hidden></div><div class="lf"><button id="goal" aria-label="Goals"></button><button id="warn" hidden></button><div id="less" role="status" hidden></div><div id="say" hidden></div></div>
+<nav aria-label="Menus"><button id="mBuild">Build</button><button id="mAI">AI</button><button id="mIdeas">Ideas</button><button id="mCo">Company</button><button id="mView">Above</button><button id="mTune" hidden>Tune</button><button id="mSet">Settings</button></nav>
+<div id="strip"><div class="mon"><div class="stat" id="s0"><b></b></div><div class="stat" id="s1"><b></b> a second</div></div><div id="keys" role="group" aria-label="Number keys"></div><div class="use"><div class="stat" id="s2">Compute <b></b></div><div class="stat" id="s3">Power <b></b><div class="mt"><i></i></div></div><div class="stat" id="s4"><b></b> <span></span></div></div></div></div>
+<div id="x" hidden></div><div id="act"></div><div id="toast" role="status"></div><div id="stick"></div><button id="hop" class="w" hidden>Jump</button><button id="sink" class="w" hidden>Down</button>
+<button id="mLaunch" hidden></button><div id="banner" role="status" hidden></div>
+<div id="tune" hidden><div id="tz"></div><div id="tp"></div><div id="tn"></div></div>
+<aside id="sheet" hidden></aside><div id="pop" role="dialog" aria-label="Launch" hidden></div>
+<div id="intro"><h1>Bare Acre</h1><p id="introt">You own some grass and a good idea. Pour a foundation, raise a shed, put a computer together and teach it to think. Then keep going until it needs a campus.</p><div class="row"><button id="play" disabled>Growing the grass…</button><button id="playc" class="w" disabled>Start with cheats on</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
