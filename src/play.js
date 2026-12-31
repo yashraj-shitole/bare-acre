@@ -54,7 +54,7 @@ const items=()=>Object.values(S.sites).flatMap(l=>l.items),FIRST=[
 function firstStep(){FIRST.forEach(([n,,f],i)=>{if(!S.first[i]&&f()){S.first[i]=1;S.ins+=2;hook.first?.(n)}})}
 /* ---- selling up: buildings stay, the climb starts again, faster ---- */
 const starGain=()=>S.st>=4?Math.max(0,Math.floor(3*Math.log10(Math.max(1,S.earned)/1.5e5))):0;
-function sellUp(keep){const g=starGain();if(g<1)return 0;const o=S,n=fresh();for(const k of ['name','ai','pick','clock','wire','tech','seen','first','ins','opened','done','bestTune','top','recalls','met','signed','renew','news','sky','rec','nightLaunch','launches','ix','iy','sens','cheat','nolim','won','id','sites','crates','cur','best0'])n[k]=o[k];
+function sellUp(keep){const g=starGain();if(g<1)return 0;const o=S,n=fresh();for(const k of ['name','ai','pick','clock','wire','tech','seen','first','ins','opened','done','bestTune','top','recalls','met','signed','renew','news','sky','rec','nightLaunch','launches','ix','iy','sens','cheat','nolim','won','id','sites','crates','cur','best0','mix','plans','dft','brand','keys'])n[k]=o[k];
   for(const k in n.sites)n.sites[k].items=n.sites[k].items.filter(i=>['decor','yard'].includes(ITEM[i.k].cat));n.pick={...o.pick,size:0,skills:o.pick.skills.slice(0,1)};n.stars=o.stars+g;n.best0=Math.max(o.best0||0,o.best);n.cash=Start.money+Start.moneyPerStar*n.stars;n.st=1;n.t=o.t;if(keep&&o.cards[keep])n.cards={[keep]:o.cards[keep]};S=n;past.length=0;C={T:0,inc:0,sites:{},N:0};calc();return g}
 /* ---- what the AI says. It learns to speak as you launch bigger models ---- */
 const VOICE=[['…','light.','you.','grass. many.','hello?'],

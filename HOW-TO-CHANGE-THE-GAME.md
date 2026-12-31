@@ -12,6 +12,7 @@ Everything you can build, and the world around it, is described in the files in 
 | Model sizes, ideas, research, customers, rivals | `company.js` |
 | Starting money, stages, goals, paint colours | `game.js` |
 | Colours and lettering of the menus, and what is on the number keys in a new game | `look.js` |
+| Ready-made plans on the drawing board | `plans.js` |
 | Small pieces the game adds by itself, such as gutters, cars and servers | `fittings.js` |
 
 `shapes.js` explains the words used to draw things. You only read that one.
@@ -72,3 +73,17 @@ Open `people.js` and find the trade. Each line under `jobs` is one thing they do
 - `carry:1` lets them bring a box along.
 
 `repairs:1` on the trade itself means those people also hurry to broken machines and mend them.
+
+## Add a ready-made plan
+
+Players can put these on the drawing board with one click. Add one to `plans.js`:
+
+```js
+cabin:{
+  name:'Garden cabin', text:'A quiet place to think.', size:[6,6],
+  rooms:[{at:[0,0], size:[6,6], floor:'wood', wall:'timber', roof:'pitch', colours:[11,7,4]}],
+  openings:[['door',2,4,'front'], ['window',4,2,'right']],
+  things:[['desk',1,1], ['plant',5,5], ['light',3,3]]},
+```
+
+Everything is in metres from the back left corner. Then run `node tools/plantest.js`. It builds every plan on empty land, turned all four ways, and tells you what does not fit.
